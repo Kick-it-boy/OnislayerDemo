@@ -1,0 +1,23 @@
+# ===== Unreal Engine =====
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# Visual Studio
+.vs/
+*.sln
+*.slnx
+*.VC.db
+*.VC.VC.opendb
+*.opendb
+
+# Rider / IDE
+.idea/
+*.user
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
