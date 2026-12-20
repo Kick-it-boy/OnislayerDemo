@@ -1,6 +1,10 @@
 # ===== 本地参考资料（不入库，含第三方版权材料） =====
 Agent_guide/
 
+# Blender 迭代中间产物与调试脚本
+AI_Assets/dojo_tutorial/probe.py
+AI_Assets/dojo_tutorial/renders/iter_*/
+
 # ===== Unreal Engine =====
 Binaries/
 DerivedDataCache/
