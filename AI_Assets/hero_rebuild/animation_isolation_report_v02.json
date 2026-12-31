@@ -1,0 +1,11 @@
+{
+  "source": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Animated_v01.blend",
+  "output": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Animated_v02.blend",
+  "inherit_scale_none": [
+    "neck_01",
+    "clavicle_l",
+    "clavicle_r"
+  ],
+  "chest_translation_removed": true,
+  "reason": "Keep idle head, hair, hands and lower body visually stationary; only chest volume changes"
+}

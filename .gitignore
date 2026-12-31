@@ -5,6 +5,27 @@ Agent_guide/
 AI_Assets/dojo_tutorial/probe.py
 AI_Assets/dojo_tutorial/renders/iter_*/
 
+# 角色与场景迭代中间产物；保留最终可编辑模型和制作脚本
+*.blend1
+*.log
+AI_Assets/hero/
+AI_Assets/hero_cel_v02/
+AI_Assets/hero_rebuild/*.blend
+AI_Assets/hero_rebuild/*.fbx
+AI_Assets/hero_rebuild/*.glb
+!AI_Assets/hero_rebuild/OniHero_Rebuilt_KatanaClear_v23.blend
+!AI_Assets/hero_rebuild/OniHero_Rebuilt_KatanaClear_v23.fbx
+AI_Assets/hero_rebuild/textures/*_SkinFixed_v0[4-9].png
+AI_Assets/dojo_refined/*.blend
+AI_Assets/dojo_refined/*.fbx
+!AI_Assets/dojo_refined/Dojo_Refined_v08.blend
+!AI_Assets/dojo_refined/Dojo_Refined_v08.fbx
+!AI_Assets/dojo_refined/Dojo_Surface_Details_v08.fbx
+!AI_Assets/dojo_refined/Kyoto_Machiya_Backdrop_v01.fbx
+
+# 本地视觉参考，不作为开源游戏资源再分发
+Reference/
+
 # ===== Unreal Engine =====
 Binaries/
 DerivedDataCache/

@@ -1,0 +1,91 @@
+{
+  "input_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v06.blend",
+  "blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v07.blend",
+  "dojo_fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v07.fbx",
+  "backdrop_fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Kyoto_Machiya_Backdrop_v01.fbx",
+  "machiya_count": 56,
+  "near_machiya": 24,
+  "far_machiya": 32,
+  "backdrop_mesh_objects": 57,
+  "backdrop_triangles": 48544,
+  "hill_faces_reversed": 192,
+  "hill_material": "Kyoto_ForestGround",
+  "materials": [
+    "Kyoto_WeatheredCedar",
+    "Kyoto_DarkCedar",
+    "Kyoto_LimePlaster",
+    "Kyoto_ClayWall",
+    "Kyoto_Cobblestone",
+    "Kyoto_ForestGround",
+    "Kyoto_WindowShadow",
+    "Kyoto_NorenIndigo",
+    "Kyoto_ShopMark",
+    "Dojo_CeramicGrey",
+    "Dojo_CutStone"
+  ],
+  "budget_under_50000": true,
+  "source_reopen_verified": true,
+  "collection_checks": {
+    "10_Machiya_Near": {
+      "objects": 24,
+      "triangles": 31488
+    },
+    "11_Machiya_Far": {
+      "objects": 32,
+      "triangles": 17008
+    },
+    "12_Kyoto_Street": {
+      "objects": 1,
+      "triangles": 48
+    }
+  },
+  "material_checks": {
+    "Kyoto_ClayWall": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_Cobblestone": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_DarkCedar": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_ForestGround": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_LimePlaster": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_NorenIndigo": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 0
+    },
+    "Kyoto_ShopMark": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 0
+    },
+    "Kyoto_WeatheredCedar": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 2
+    },
+    "Kyoto_WindowShadow": {
+      "principled_nodes": 1,
+      "outputs": 1,
+      "packed_images": 0
+    }
+  },
+  "hill_average_normal_z": 0.9647205847625931,
+  "dojo_triangles": 229642
+}

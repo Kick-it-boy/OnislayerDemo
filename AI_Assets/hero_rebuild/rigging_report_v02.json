@@ -1,0 +1,149 @@
+{
+  "input_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_v01_final.blend",
+  "output_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Rigged_v02.blend",
+  "mesh": "Hero_Surface",
+  "vertices": 18834,
+  "triangles": 29382,
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "deform": false
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "deform": true
+    },
+    {
+      "name": "spine_01",
+      "parent": "pelvis",
+      "deform": true
+    },
+    {
+      "name": "spine_02",
+      "parent": "spine_01",
+      "deform": true
+    },
+    {
+      "name": "neck_01",
+      "parent": "spine_02",
+      "deform": true
+    },
+    {
+      "name": "head",
+      "parent": "neck_01",
+      "deform": true
+    },
+    {
+      "name": "clavicle_l",
+      "parent": "spine_02",
+      "deform": true
+    },
+    {
+      "name": "upperarm_l",
+      "parent": "clavicle_l",
+      "deform": true
+    },
+    {
+      "name": "lowerarm_l",
+      "parent": "upperarm_l",
+      "deform": true
+    },
+    {
+      "name": "hand_l",
+      "parent": "lowerarm_l",
+      "deform": true
+    },
+    {
+      "name": "clavicle_r",
+      "parent": "spine_02",
+      "deform": true
+    },
+    {
+      "name": "upperarm_r",
+      "parent": "clavicle_r",
+      "deform": true
+    },
+    {
+      "name": "lowerarm_r",
+      "parent": "upperarm_r",
+      "deform": true
+    },
+    {
+      "name": "hand_r",
+      "parent": "lowerarm_r",
+      "deform": true
+    },
+    {
+      "name": "thigh_l",
+      "parent": "pelvis",
+      "deform": true
+    },
+    {
+      "name": "calf_l",
+      "parent": "thigh_l",
+      "deform": true
+    },
+    {
+      "name": "foot_l",
+      "parent": "calf_l",
+      "deform": true
+    },
+    {
+      "name": "ball_l",
+      "parent": "foot_l",
+      "deform": true
+    },
+    {
+      "name": "thigh_r",
+      "parent": "pelvis",
+      "deform": true
+    },
+    {
+      "name": "calf_r",
+      "parent": "thigh_r",
+      "deform": true
+    },
+    {
+      "name": "foot_r",
+      "parent": "calf_r",
+      "deform": true
+    },
+    {
+      "name": "ball_r",
+      "parent": "foot_r",
+      "deform": true
+    }
+  ],
+  "weighting_method": "segment_distance_fallback_after_bone_heat",
+  "bone_heat_error": "Bone heat left 18834 of 18834 vertices unweighted",
+  "zero_weight_vertices_repaired": 0,
+  "weight_sum_errors": 0,
+  "vertex_groups": [
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "neck_01",
+    "head",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r"
+  ],
+  "armature_modifiers": 1,
+  "front_axis": "-Y",
+  "units": "metres"
+}

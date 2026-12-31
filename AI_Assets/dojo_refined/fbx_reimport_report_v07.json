@@ -1,0 +1,45 @@
+{
+  "Dojo_Refined_v07.fbx": {
+    "mesh_objects": 29,
+    "triangles": 229642,
+    "materials": [
+      "Dojo_AgedBamboo",
+      "Dojo_BambooNodes",
+      "Dojo_BlackPalmRope",
+      "Dojo_CeramicGrey",
+      "Dojo_CutStone",
+      "Dojo_DarkTimber",
+      "Dojo_Gravel",
+      "Dojo_Iron",
+      "Dojo_LanternInterior",
+      "Dojo_LimePlaster",
+      "Dojo_MossGround",
+      "Dojo_OiledCedar",
+      "Dojo_PineBark",
+      "Dojo_PineNeedles",
+      "Dojo_PineTips",
+      "Dojo_RetainingStone",
+      "Dojo_RoofEdge",
+      "Dojo_StoneFloor",
+      "Dojo_VermilionWood",
+      "Kyoto_ForestGround"
+    ]
+  },
+  "Kyoto_Machiya_Backdrop_v01.fbx": {
+    "mesh_objects": 57,
+    "triangles": 48544,
+    "materials": [
+      "Dojo_CeramicGrey.001",
+      "Dojo_CutStone.001",
+      "Kyoto_ClayWall",
+      "Kyoto_Cobblestone",
+      "Kyoto_DarkCedar",
+      "Kyoto_ForestGround.001",
+      "Kyoto_LimePlaster",
+      "Kyoto_NorenIndigo",
+      "Kyoto_ShopMark",
+      "Kyoto_WeatheredCedar",
+      "Kyoto_WindowShadow"
+    ]
+  }
+}

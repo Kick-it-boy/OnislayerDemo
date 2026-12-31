@@ -1,0 +1,10 @@
+{
+  "source_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Animated_v02.blend",
+  "fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Rigged_Animated_v02.fbx",
+  "bytes": 2138108,
+  "actions": [
+    "A_Hero_Idle_Breath",
+    "A_Hero_Jump",
+    "A_Hero_Run"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "source_glb": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_v01.glb",
+  "mesh_objects": 1,
+  "vertices": 18834,
+  "polygons": 29382,
+  "triangles": 29382,
+  "target_triangle_range": [
+    7000,
+    30000
+  ],
+  "within_target_triangle_range": true,
+  "bounds_min_metres": [
+    -0.12567611038684845,
+    -0.22350145876407623,
+    -0.5
+  ],
+  "bounds_max_metres": [
+    0.12567611038684845,
+    0.22350145876407623,
+    0.5
+  ],
+  "dimensions_metres": [
+    0.2513522207736969,
+    0.44700291752815247,
+    1.0
+  ],
+  "materials": [
+    {
+      "name": "Material",
+      "texture_nodes": []
+    },
+    {
+      "name": "material_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+      "texture_nodes": [
+        {
+          "node": "Image Texture",
+          "image": "Color_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5"
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "ORM_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5"
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "NormalGL_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Color_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "NormalGL_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "filepath": ""
+    },
+    {
+      "name": "ORM_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "filepath": ""
+    }
+  ],
+  "meshes": [
+    {
+      "name": "node_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+      "vertices": 18834,
+      "polygons": 29382,
+      "triangles": 29382,
+      "materials": [
+        "material_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5"
+      ]
+    }
+  ]
+}

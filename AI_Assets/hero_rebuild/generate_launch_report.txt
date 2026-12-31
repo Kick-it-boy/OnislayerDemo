@@ -1,0 +1,2 @@
+Job log: C:\Users\ROGx\AppData\Local\Temp\model3d_generation-job-0889_vnb\worker.log
+Job PID file: C:\Users\ROGx\AppData\Local\Temp\model3d_generation-job-0889_vnb\worker.pid

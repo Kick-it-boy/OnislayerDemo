@@ -1,0 +1,42 @@
+{
+  "source_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Rigged_v02.blend",
+  "output_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\OniHero_Rebuilt_Animated_v01.blend",
+  "fps": 30,
+  "actions": [
+    {
+      "name": "A_Hero_Idle_Breath",
+      "range": [
+        1,
+        121
+      ],
+      "loop_in_game": true,
+      "animated_bones": [
+        "spine_02"
+      ],
+      "chest_scale_max": [
+        1.012,
+        1.016,
+        1.01
+      ]
+    },
+    {
+      "name": "A_Hero_Run",
+      "range": [
+        1,
+        25
+      ],
+      "loop_in_game": true,
+      "root_motion": false
+    },
+    {
+      "name": "A_Hero_Jump",
+      "range": [
+        1,
+        36
+      ],
+      "loop_in_game": false,
+      "root_motion": false
+    }
+  ],
+  "input_contract": "CharacterMovement supplies WASD planar velocity and Space jump velocity"
+}

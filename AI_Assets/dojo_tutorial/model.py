@@ -103,6 +103,7 @@ def sph(name, r, loc, cname, seg=16):
 C = "Ground"
 gf = box("Ground_Front", (10.6, 7.15, 0.3), (0, -4.925, -0.15), C)
 gp = box("Ground_Platform", (10.6, 7.55, 1.5), (0, 5.125, 0.45), C)
+gs = box("Ground_StairStrip", (10.6, 2.7, 0.3), (0, 0.0, -0.15), C)
 ga = box("Ground_East_Apron", (2.9, 18.6, 0.3), (6.75, 0.0, -0.15), C)
 # staircase: one extruded silhouette
 prof = [(Y_ST, 0.0)]
@@ -285,15 +286,15 @@ def mat(name, color, **kw):
         mats[name] = mk.material(name, color, **kw)
     return mats[name]
 
-M_STONE = mat("Stone", (0.42, 0.41, 0.38), roughness=0.85, variation=0.3, bump=0.4)
-M_VERM = mat("Vermilion", (0.55, 0.08, 0.05), roughness=0.45, variation=0.1, bump=0.1)
-M_PLASTER = mat("Plaster", (0.82, 0.80, 0.74), roughness=0.8, variation=0.15, bump=0.2)
-M_TILE = mat("Tile", (0.16, 0.17, 0.19), roughness=0.6, variation=0.15, bump=0.3)
+M_STONE = mat("Stone", (0.36, 0.34, 0.31), roughness=0.85, variation=0.3, bump=0.4)
+M_VERM = mat("Vermilion", (0.62, 0.09, 0.06), roughness=0.45, variation=0.1, bump=0.1)
+M_PLASTER = mat("Plaster", (0.74, 0.70, 0.62), roughness=0.8, variation=0.15, bump=0.2)
+M_TILE = mat("Tile", (0.13, 0.15, 0.19), roughness=0.6, variation=0.15, bump=0.3)
 M_WOOD = mat("Wood", (0.30, 0.17, 0.08), roughness=0.6, variation=0.2, bump=0.2)
-M_BAMBOO = mat("Bamboo", (0.45, 0.42, 0.16), roughness=0.55, variation=0.15, bump=0.1)
-M_PINE = mat("Pine", (0.10, 0.22, 0.10), roughness=0.7, variation=0.2, bump=0.3)
-M_GRAVEL = mat("Gravel", (0.5, 0.48, 0.44), roughness=0.9, variation=0.3, bump=0.5)
-M_ROCK = mat("Rock", (0.38, 0.37, 0.35), roughness=0.9, variation=0.35, bump=0.5)
+M_BAMBOO = mat("Bamboo", (0.42, 0.40, 0.14), roughness=0.55, variation=0.15, bump=0.1)
+M_PINE = mat("Pine", (0.08, 0.20, 0.09), roughness=0.7, variation=0.2, bump=0.3)
+M_GRAVEL = mat("Gravel", (0.33, 0.30, 0.26), roughness=0.9, variation=0.3, bump=0.5)
+M_ROCK = mat("Rock", (0.34, 0.33, 0.31), roughness=0.9, variation=0.35, bump=0.5)
 
 def assign_all(names, m):
     for n in names:

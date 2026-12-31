@@ -1,0 +1,35 @@
+[
+  {
+    "role": "Color",
+    "sourceImage": "Color_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+    "size": [
+      4096,
+      4096
+    ],
+    "path": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\textures\\T_Hero_Rebuilt_BaseColor.jpg",
+    "bytes": 2020183,
+    "colorspace": "sRGB"
+  },
+  {
+    "role": "NormalGL",
+    "sourceImage": "NormalGL_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+    "size": [
+      4096,
+      4096
+    ],
+    "path": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\textures\\T_Hero_Rebuilt_NormalGL.png",
+    "bytes": 9251961,
+    "colorspace": "Non-Color"
+  },
+  {
+    "role": "ORM",
+    "sourceImage": "ORM_4444cb2c-cd26-460c-ab9b-a29ab3c7abd5",
+    "size": [
+      4096,
+      4096
+    ],
+    "path": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\hero_rebuild\\textures\\T_Hero_Rebuilt_ORM.jpg",
+    "bytes": 1824225,
+    "colorspace": "Non-Color"
+  }
+]

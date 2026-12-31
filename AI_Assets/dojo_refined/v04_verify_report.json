@@ -1,0 +1,17 @@
+{
+  "blend_reopened_and_verified": true,
+  "fbx_reimport_verified": true,
+  "mesh_objects": 28,
+  "bounds_m": {
+    "min": [
+      -200.0,
+      -199.0,
+      -0.6900327205657959
+    ],
+    "max": [
+      200.0,
+      201.0,
+      5.628122806549072
+    ]
+  }
+}

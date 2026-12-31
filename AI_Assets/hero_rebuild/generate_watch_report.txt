@@ -1,0 +1,3 @@
+[2026-12-30T12:21:50-06:00] pending: C:\Users\ROGx\AppData\Local\Temp\model3d_generation-job-0889_vnb\worker.log (checking again in 60 seconds)
+[2026-12-30T12:22:51-06:00] pending: C:\Users\ROGx\AppData\Local\Temp\model3d_generation-job-0889_vnb\worker.log (checking again in 60 seconds)
+done: C:\Users\ROGx\Documents\Unreal Projects\GameRepository\AI_Assets\hero_rebuild\OniHero_Rebuilt_v01.glb

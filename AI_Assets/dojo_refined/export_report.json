@@ -1,0 +1,39 @@
+{
+  "blend_reopened": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v03.blend",
+  "fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v03.fbx",
+  "fbx_bytes": 4104364,
+  "mesh_objects": 28,
+  "bounds_m": {
+    "min": [
+      -22.0,
+      -20.0,
+      -0.6899999976158142
+    ],
+    "max": [
+      22.0,
+      22.0,
+      5.628121852874756
+    ]
+  },
+  "materials": [
+    "Dojo_AgedBamboo",
+    "Dojo_BambooNodes",
+    "Dojo_BlackPalmRope",
+    "Dojo_CeramicGrey",
+    "Dojo_CutStone",
+    "Dojo_DarkTimber",
+    "Dojo_Gravel",
+    "Dojo_Iron",
+    "Dojo_LanternInterior",
+    "Dojo_LimePlaster",
+    "Dojo_MossGround",
+    "Dojo_OiledCedar",
+    "Dojo_PineBark",
+    "Dojo_PineNeedles",
+    "Dojo_PineTips",
+    "Dojo_RetainingStone",
+    "Dojo_RoofEdge",
+    "Dojo_StoneFloor",
+    "Dojo_VermilionWood"
+  ]
+}

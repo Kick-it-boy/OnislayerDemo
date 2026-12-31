@@ -1,0 +1,443 @@
+{
+  "collections": {
+    "10_Machiya_Near": {
+      "objects": 24,
+      "triangles": 38608,
+      "largest": [
+        {
+          "name": "Machiya_West_01",
+          "triangles": 1664,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        },
+        {
+          "name": "Machiya_West_03",
+          "triangles": 1664,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        },
+        {
+          "name": "Machiya_West_04",
+          "triangles": 1664,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        }
+      ]
+    },
+    "11_Machiya_Far": {
+      "objects": 32,
+      "triangles": 17008,
+      "largest": [
+        {
+          "name": "Machiya_WestFar_01",
+          "triangles": 560,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        },
+        {
+          "name": "Machiya_WestFar_03",
+          "triangles": 560,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        },
+        {
+          "name": "Machiya_WestFar_04",
+          "triangles": 560,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        }
+      ]
+    },
+    "12_Kyoto_Street": {
+      "objects": 1,
+      "triangles": 48,
+      "largest": [
+        {
+          "name": "Kyoto_Cobblestone_Streets",
+          "triangles": 48,
+          "slots": [
+            "Kyoto_WeatheredCedar",
+            "Kyoto_DarkCedar",
+            "Kyoto_LimePlaster",
+            "Kyoto_ClayWall",
+            "Kyoto_Cobblestone",
+            "Kyoto_ForestGround",
+            "Kyoto_WindowShadow",
+            "Kyoto_NorenIndigo",
+            "Kyoto_ShopMark",
+            "Dojo_CeramicGrey",
+            "Dojo_CutStone"
+          ]
+        }
+      ]
+    }
+  },
+  "materials": {
+    "Kyoto_Cobblestone": {
+      "nodes": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "Base Color",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "ShaderNodeMixRGB"
+        ],
+        [
+          "Normal",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "ShaderNodeNormalMap"
+        ]
+      ],
+      "links": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa",
+          "Surface"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "Surface"
+        ],
+        [
+          "Base Color",
+          "Color",
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color1"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Base Color"
+        ],
+        [
+          "Normal",
+          "Color",
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Color"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Normal",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Normal"
+        ]
+      ]
+    },
+    "Kyoto_WeatheredCedar": {
+      "nodes": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "Base Color",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "ShaderNodeMixRGB"
+        ],
+        [
+          "Normal",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "ShaderNodeNormalMap"
+        ]
+      ],
+      "links": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa",
+          "Surface"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "Surface"
+        ],
+        [
+          "Base Color",
+          "Color",
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color1"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Base Color"
+        ],
+        [
+          "Normal",
+          "Color",
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Color"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Normal",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Normal"
+        ]
+      ]
+    },
+    "Kyoto_LimePlaster": {
+      "nodes": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "Base Color",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "ShaderNodeMixRGB"
+        ],
+        [
+          "Normal",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "ShaderNodeNormalMap"
+        ]
+      ],
+      "links": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa",
+          "Surface"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "Surface"
+        ],
+        [
+          "Base Color",
+          "Color",
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color1"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Base Color"
+        ],
+        [
+          "Normal",
+          "Color",
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Color"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Normal",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Normal"
+        ]
+      ]
+    },
+    "Kyoto_ForestGround": {
+      "nodes": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "ShaderNodeBsdfPrincipled"
+        ],
+        [
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "ShaderNodeOutputMaterial"
+        ],
+        [
+          "Base Color",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "ShaderNodeMixRGB"
+        ],
+        [
+          "Normal",
+          "ShaderNodeTexImage"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "ShaderNodeNormalMap"
+        ]
+      ],
+      "links": [
+        [
+          "\u539f\u7406\u5316 BSDF",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa",
+          "Surface"
+        ],
+        [
+          "\u539f\u7406\u5316 BSDF.001",
+          "BSDF",
+          "\u6750\u8d28\u8f93\u51fa.001",
+          "Surface"
+        ],
+        [
+          "Base Color",
+          "Color",
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color1"
+        ],
+        [
+          "\u6df7\u5408 (\u65e7\u7248)",
+          "Color",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Base Color"
+        ],
+        [
+          "Normal",
+          "Color",
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Color"
+        ],
+        [
+          "\u6cd5\u7ebf\u8d34\u56fe",
+          "Normal",
+          "\u539f\u7406\u5316 BSDF.001",
+          "Normal"
+        ]
+      ]
+    }
+  },
+  "hill": {
+    "material": "Kyoto_ForestGround",
+    "average_normal_z": 0.9647205847625931
+  }
+}

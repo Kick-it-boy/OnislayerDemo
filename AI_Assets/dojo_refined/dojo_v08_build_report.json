@@ -1,0 +1,20 @@
+{
+  "input_blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v07.blend",
+  "blend": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v08.blend",
+  "dojo_fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Refined_v08.fbx",
+  "overlay_fbx": "C:\\Users\\ROGx\\Documents\\Unreal Projects\\GameRepository\\AI_Assets\\dojo_refined\\Dojo_Surface_Details_v08.fbx",
+  "new_detail_triangles": 4188,
+  "overlay_triangles_no_collision": 378,
+  "new_materials": [
+    "Dojo_WovenStraw",
+    "Dojo_PineNeedleCard",
+    "Dojo_WallStain",
+    "Dojo_Scuff",
+    "Dojo_LeafOchre",
+    "Dojo_LeafBrown",
+    "Dojo_ExposedCedar",
+    "Dojo_StoneCrack"
+  ],
+  "layout_changed": false,
+  "old_versions_preserved": true
+}
