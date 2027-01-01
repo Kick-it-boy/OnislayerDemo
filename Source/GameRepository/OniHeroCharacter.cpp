@@ -4,9 +4,14 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/InputComponent.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/SkeletalMeshSocket.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Engine/Engine.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
@@ -56,8 +61,20 @@ AOniHeroCharacter::AOniHeroCharacter()
 	if (RunAuto.Succeeded()) { RunAnimation = RunAuto.Object; }
 	static ConstructorHelpers::FObjectFinder<UAnimSequence> JumpAnimAuto(TEXT("/Game/hero/KatanaClear_v23/Animations/A_Hero_Jump.A_Hero_Jump"));
 	if (JumpAnimAuto.Succeeded()) { JumpAnimation = JumpAnimAuto.Object; }
-	static ConstructorHelpers::FClassFinder<UAnimInstance> TerrainAnimAuto(TEXT("/Game/hero/KatanaClear_v23/ABP_OniHeroTerrain.ABP_OniHeroTerrain_C"));
+	static ConstructorHelpers::FClassFinder<UAnimInstance> TerrainAnimAuto(TEXT("/Game/hero/CombatPreview/ABP_OniHeroCombatPreview.ABP_OniHeroCombatPreview_C"));
 	if (TerrainAnimAuto.Succeeded()) { TerrainAnimClass = TerrainAnimAuto.Class; }
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> DrawnKatanaAuto(TEXT("/Game/hero/CombatPreview/SM_HeroKatana_Drawn.SM_HeroKatana_Drawn"));
+	if (DrawnKatanaAuto.Succeeded()) { DrawnKatanaMesh = DrawnKatanaAuto.Object; }
+	static ConstructorHelpers::FObjectFinder<UAnimMontage> LightAAuto(TEXT("/Game/hero/CombatPreview/Montages/AM_Combat_SingleA.AM_Combat_SingleA"));
+	static ConstructorHelpers::FObjectFinder<UAnimMontage> LightBAuto(TEXT("/Game/hero/CombatPreview/Montages/AM_Combat_SingleB.AM_Combat_SingleB"));
+	static ConstructorHelpers::FObjectFinder<UAnimMontage> LightCAuto(TEXT("/Game/hero/CombatPreview/Montages/AM_Combat_SingleC.AM_Combat_SingleC"));
+	LightAttackMontages = { LightAAuto.Object, LightBAuto.Object, LightCAuto.Object };
+	static ConstructorHelpers::FObjectFinder<UAnimMontage> HeavyAuto(TEXT("/Game/hero/CombatPreview/Montages/AM_Combat_HeavyCombo.AM_Combat_HeavyCombo"));
+	if (HeavyAuto.Succeeded()) { HeavyComboMontage = HeavyAuto.Object; }
+	static ConstructorHelpers::FObjectFinder<UAnimMontage> DashAuto(TEXT("/Game/hero/CombatPreview/Montages/AM_Combat_Dash.AM_Combat_Dash"));
+	if (DashAuto.Succeeded()) { DashAttackMontage = DashAuto.Object; }
+	static ConstructorHelpers::FObjectFinder<UAnimSequence> AuditAttackAuto(TEXT("/Game/hero/CombatPreview/Animations/SKM_Quaternius_UAL2Armature_Sword_Regular_Combo.SKM_Quaternius_UAL2Armature_Sword_Regular_Combo"));
+	if (AuditAttackAuto.Succeeded()) { AuditAttackAnimation = AuditAttackAuto.Object; }
 
 	// Skinned body attached below the capsule center so feet sit on the ground.
 	BodyMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("BodyMesh"));
@@ -68,6 +85,22 @@ AOniHeroCharacter::AOniHeroCharacter()
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	BodyMesh->SetCollisionProfileName(FName("NoCollision"));
 	BodyMesh->SetOwnerNoSee(true);   // first-person: owner sees no body
+
+	DrawnSword = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("DrawnSword"));
+	DrawnSword->SetupAttachment(BodyMesh, TEXT("SwordDrawSocket"));
+	// FBX unit compensation leaves the hand bone at scale 100. The extracted
+	// static mesh is already in centimetres and must not inherit that scale.
+	DrawnSword->SetAbsolute(false, false, true);
+	DrawnSword->SetWorldScale3D(FVector::OneVector);
+	DrawnSword->SetStaticMesh(DrawnKatanaMesh);
+	DrawnSword->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	DrawnSword->SetGenerateOverlapEvents(false);
+	DrawnSword->SetRelativeLocation(FVector::ZeroVector);
+	// The hand's -Y axis runs from the wrist toward the fingers. The extracted
+	// blade points along mesh -Y, so -90 degrees about X aligns it with hand +Z,
+	// perpendicular to the fingers rather than sideways through the forearm.
+	DrawnSword->SetRelativeRotation(FRotator(-90.0f, 0.0f, 0.0f));
+	DrawnSword->SetVisibility(false);
 
 	// Reuse the template camera as a collision-aware third-person camera.
 	// The spring arm retracts before courtyard walls instead of leaving the hero occluded.
@@ -89,9 +122,166 @@ AOniHeroCharacter::AOniHeroCharacter()
 	ViewCamera->SetFieldOfView(90.0f);
 }
 
+void AOniHeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	PlayerInputComponent->BindKey(EKeys::LeftMouseButton, IE_Pressed, this, &AOniHeroCharacter::PlayLightCombo);
+	PlayerInputComponent->BindKey(EKeys::RightMouseButton, IE_Pressed, this, &AOniHeroCharacter::PlayHeavyCombo);
+	PlayerInputComponent->BindKey(EKeys::Q, IE_Pressed, this, &AOniHeroCharacter::PlayDashAttack);
+}
+
+void AOniHeroCharacter::PlayLightCombo()
+{
+	if (IsLightAttackActive())
+	{
+		// Buffer one continuation instead of restarting the current swing. Repeated
+		// clicks during one swing cannot stack an unbounded sequence of attacks.
+		bLightAttackQueued = true;
+		UE_LOG(LogTemp, Log, TEXT("TEL HERO_COMBAT Event=LightQueued Active=%s Next=%d"),
+			*ActiveLightAttackMontage->GetName(), NextLightAttackIndex);
+		return;
+	}
+	StartNextLightAttack();
+}
+
+bool AOniHeroCharacter::IsLightAttackActive() const
+{
+	return ActiveLightAttackMontage && GetWorld()
+		&& GetWorld()->GetTimeSeconds() < LightAttackEndTimeSeconds;
+}
+
+void AOniHeroCharacter::StartNextLightAttack()
+{
+	if (!LightAttackMontages.IsValidIndex(NextLightAttackIndex))
+	{
+		ResetLightCombo();
+	}
+	if (!LightAttackMontages.IsValidIndex(NextLightAttackIndex))
+	{
+		return;
+	}
+
+	const int32 AttackIndex = NextLightAttackIndex;
+	UAnimMontage* Montage = LightAttackMontages[AttackIndex];
+	if (!Montage)
+	{
+		ResetLightCombo();
+		return;
+	}
+
+	ActiveLightAttackMontage = Montage;
+	NextLightAttackIndex = (AttackIndex + 1) % LightAttackMontages.Num();
+	PlayCombatMontage(Montage);
+
+	UAnimInstance* Anim = BodyMesh ? BodyMesh->GetAnimInstance() : nullptr;
+	if (!Anim || !Anim->Montage_IsActive(Montage))
+	{
+		ResetLightCombo();
+		return;
+	}
+	LightAttackEndTimeSeconds = GetWorld()
+		? GetWorld()->GetTimeSeconds() + Montage->GetPlayLength()
+		: 0.0f;
+}
+
+void AOniHeroCharacter::ResetLightCombo()
+{
+	ActiveLightAttackMontage = nullptr;
+	NextLightAttackIndex = 0;
+	LightAttackEndTimeSeconds = 0.0f;
+	bLightAttackQueued = false;
+}
+
+void AOniHeroCharacter::PlayHeavyCombo()
+{
+	ResetLightCombo();
+	PlayCombatMontage(HeavyComboMontage);
+}
+
+void AOniHeroCharacter::PlayDashAttack()
+{
+	ResetLightCombo();
+	PlayCombatMontage(DashAttackMontage);
+}
+
+void AOniHeroCharacter::PlayCombatMontage(UAnimMontage* Montage)
+{
+	if (!Montage || !BodyMesh)
+	{
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("HeroAuditRawAttack")) && AuditAttackAnimation)
+	{
+		BodyMesh->PlayAnimation(AuditAttackAnimation, false);
+		SetCombatSwordDrawn(true);
+		UE_LOG(LogTemp, Log, TEXT("TEL HERO_AUDIT Mode=RawAttack Clip=%s"), *AuditAttackAnimation->GetName());
+		return;
+	}
+	UAnimInstance* Anim = BodyMesh->GetAnimInstance();
+	if (!Anim)
+	{
+		return;
+	}
+	// Montage_Play stops montages in the same group using this montage's BlendIn
+	// settings. Calling Montage_Stop manually beforehand double-interrupted the slot.
+	const float Duration = Anim->Montage_Play(Montage, 1.0f);
+	SetCombatSwordDrawn(Duration > 0.0f);
+	UE_LOG(LogTemp, Log, TEXT("TEL HERO_COMBAT Event=Play Montage=%s Duration=%.3f Drawn=%d"),
+		*Montage->GetName(), Duration, bCombatSwordDrawn ? 1 : 0);
+}
+
+void AOniHeroCharacter::SetCombatSwordDrawn(bool bDrawn)
+{
+	if (!BodyMesh || !DrawnSword || bCombatSwordDrawn == bDrawn)
+	{
+		return;
+	}
+	bCombatSwordDrawn = bDrawn;
+	DrawnSword->SetVisibility(bDrawn, false);
+	if (bDrawn)
+	{
+		BodyMesh->HideBoneByName(TEXT("weapon_sword"), PBO_Term);
+	}
+	else
+	{
+		BodyMesh->UnHideBoneByName(TEXT("weapon_sword"));
+	}
+	UE_LOG(LogTemp, Log, TEXT("TEL HERO_COMBAT Event=%s"), bDrawn ? TEXT("Draw") : TEXT("Sheath"));
+}
+
 void AOniHeroCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+
+	UAnimInstance* Anim = BodyMesh ? BodyMesh->GetAnimInstance() : nullptr;
+	const bool bRawAttackAudit = FParse::Param(FCommandLine::Get(), TEXT("HeroAuditRawAttack"));
+	// UE ends montage activity when blend-out starts. Keep the combo window open
+	// for the clip's full play length so recovery clicks continue instead of resetting to A.
+	if (!bRawAttackAudit && ActiveLightAttackMontage && !IsLightAttackActive())
+	{
+		ActiveLightAttackMontage = nullptr;
+		if (bLightAttackQueued)
+		{
+			bLightAttackQueued = false;
+			UE_LOG(LogTemp, Log, TEXT("TEL HERO_COMBAT Event=LightContinue Next=%d"), NextLightAttackIndex);
+			StartNextLightAttack();
+		}
+		else
+		{
+			ResetLightCombo();
+		}
+	}
+
+	if (bCombatSwordDrawn && !bRawAttackAudit)
+	{
+		const bool bPlaying = Anim && (IsLightAttackActive()
+			|| (HeavyComboMontage && Anim->Montage_IsPlaying(HeavyComboMontage))
+			|| (DashAttackMontage && Anim->Montage_IsPlaying(DashAttackMontage)));
+		if (!bPlaying)
+		{
+			SetCombatSwordDrawn(false);
+		}
+	}
 
 	// Keep the player's planar bounds inside the courtyard walls (interior +/-450 X,
 	// -850..+850 Y; capsule radius 34 -> clamp 416 / 816).
@@ -140,6 +330,22 @@ void AOniHeroCharacter::Tick(float DeltaSeconds)
 					TerrainAnim->PelvisOffset, TerrainAnim->DebugLeftEffectorZ, TerrainAnim->DebugRightEffectorZ,
 					TerrainAnim->DebugLeftGroundZ, TerrainAnim->DebugRightGroundZ, TerrainAnim->LeftFootAlpha, TerrainAnim->RightFootAlpha,
 					TerrainAnim->LeftHandAlpha, TerrainAnim->RightHandAlpha);
+			}
+			if (bCombatSwordDrawn && DrawnSword)
+			{
+				const USpringArmComponent* Boom = FindComponentByClass<USpringArmComponent>();
+				const FTransform InverseMesh = BodyMesh->GetComponentTransform().Inverse();
+				const FVector Root = InverseMesh.TransformPosition(BodyMesh->GetBoneTransform(0).GetLocation());
+				const FVector Hand = InverseMesh.TransformPosition(BodyMesh->GetBoneTransform(BodyMesh->GetBoneIndex(TEXT("hand_r"))).GetLocation());
+				const FVector Sword = InverseMesh.TransformPosition(DrawnSword->GetComponentLocation());
+				const FVector LeftFoot = InverseMesh.TransformPosition(BodyMesh->GetBoneTransform(BodyMesh->GetBoneIndex(TEXT("foot_l"))).GetLocation());
+				const FVector RightFoot = InverseMesh.TransformPosition(BodyMesh->GetBoneTransform(BodyMesh->GetBoneIndex(TEXT("foot_r"))).GetLocation());
+				const UAnimMontage* ActiveMontage = Anim ? Anim->GetCurrentActiveMontage() : nullptr;
+				UE_LOG(LogTemp, Log, TEXT("TEL HERO_COMBAT_POSE Montage=%s Speed=%.1f GripDistance=%.1f LF=(%.1f,%.1f,%.1f) RF=(%.1f,%.1f,%.1f) Hand=(%.1f,%.1f,%.1f) Sword=(%.1f,%.1f,%.1f)"),
+					ActiveMontage ? *ActiveMontage->GetName() : TEXT("None"), GetVelocity().Size2D(),
+					FVector::Dist(Hand, Sword),
+					LeftFoot.X, LeftFoot.Y, LeftFoot.Z, RightFoot.X, RightFoot.Y, RightFoot.Z,
+					Hand.X, Hand.Y, Hand.Z, Sword.X, Sword.Y, Sword.Z);
 			}
 			if (!DojoBoundaryReported && GetWorld())
 			{
@@ -197,15 +403,20 @@ void AOniHeroCharacter::BeginPlay()
 			HeroBody->AddSocket(Socket);
 		};
 		EnsureWeaponSocket(TEXT("SheathCarrySocket"), TEXT("weapon_scabbard"), FVector::ZeroVector);
-		EnsureWeaponSocket(TEXT("SwordDrawSocket"), TEXT("hand_r"), FVector(0.0, 10.0, 0.0));
+		// Socket translations inherit the hand bone's scale 100: 0.05 local = 5 cm.
+		EnsureWeaponSocket(TEXT("SwordDrawSocket"), TEXT("hand_r"), FVector(0.0, -0.05, 0.0));
 
 		BodyMesh->SetSkeletalMesh(HeroBody);
 		BodyMesh->SetOwnerNoSee(false);
-		if (TerrainAnimClass)
+		if (TerrainAnimClass && !FParse::Param(FCommandLine::Get(), TEXT("HeroAuditRawLocomotion")))
 		{
 			BodyMesh->SetAnimInstanceClass(TerrainAnimClass);
 			bUsingTerrainAnim = BodyMesh->GetAnimInstance() != nullptr;
 		}
+		UE_LOG(LogTemp, Log, TEXT("TEL HERO_AUDIT RawLocomotion=%d NoIK=%d RawAttack=%d"),
+			FParse::Param(FCommandLine::Get(), TEXT("HeroAuditRawLocomotion")) ? 1 : 0,
+			FParse::Param(FCommandLine::Get(), TEXT("HeroAuditNoIK")) ? 1 : 0,
+			FParse::Param(FCommandLine::Get(), TEXT("HeroAuditRawAttack")) ? 1 : 0);
 		UE_LOG(LogTemp, Log, TEXT("HERO_KATANA_CLEAR_V23 Mesh=%s CarrySocket=%d DrawSocket=%d ScabbardBone=%d SwordBone=%d TerrainIK=%d"),
 			*HeroBody->GetName(), BodyMesh->DoesSocketExist(TEXT("SheathCarrySocket")), BodyMesh->DoesSocketExist(TEXT("SwordDrawSocket")),
 			BodyMesh->GetBoneIndex(TEXT("weapon_scabbard")), BodyMesh->GetBoneIndex(TEXT("weapon_sword")), bUsingTerrainAnim ? 1 : 0);

@@ -8,6 +8,8 @@
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 namespace
 {
@@ -56,6 +58,16 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	Speed = Pawn->GetVelocity().Size2D();
 	MotionState = bFalling ? 2 : (Speed > 5.0f ? 1 : 0);
 
+	// Diagnostic-only isolation: preserve locomotion and montage slots, but bypass
+	// every procedural terrain/wall correction for -HeroAuditNoIK.
+	if (FParse::Param(FCommandLine::Get(), TEXT("HeroAuditNoIK")))
+	{
+		PelvisOffset = 0.0f;
+		LeftFootAlpha = RightFootAlpha = 0.0f;
+		LeftHandAlpha = RightHandAlpha = 0.0f;
+		return;
+	}
+
 	const FTransform& ComponentTransform = Mesh->GetComponentTransform();
 	const FTransform InverseComponent = ComponentTransform.Inverse();
 	const auto BoneComponent = [Mesh, &InverseComponent](FName BoneName)
@@ -71,8 +83,6 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	const FVector RightFootWorld = BoneWorld(TEXT("foot_r"));
 	const FVector LeftFootComponent = BoneComponent(TEXT("foot_l"));
 	const FVector RightFootComponent = BoneComponent(TEXT("foot_r"));
-	const FVector LeftThighComponent = BoneComponent(TEXT("thigh_l"));
-	const FVector RightThighComponent = BoneComponent(TEXT("thigh_r"));
 	const FVector LeftHandComponent = BoneComponent(TEXT("hand_l"));
 	const FVector RightHandComponent = BoneComponent(TEXT("hand_r"));
 	const FVector LeftElbowComponent = BoneComponent(TEXT("lowerarm_l"));
@@ -196,13 +206,15 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	DebugLeftEffectorZ = LeftFootEffector.Z;
 	DebugRightEffectorZ = RightFootEffector.Z;
 
-	const FVector ForwardComponent = InverseComponent.TransformVectorNoScale(Pawn->GetActorForwardVector()).GetSafeNormal();
 	const FVector RightComponent = InverseComponent.TransformVectorNoScale(Pawn->GetActorRightVector()).GetSafeNormal();
-	LeftKneeTarget = (LeftThighComponent + LeftTarget) * 0.5f + ForwardComponent * 30.0f;
-	RightKneeTarget = (RightThighComponent + RightTarget) * 0.5f + ForwardComponent * 30.0f;
+	// Preserve the animation's knee plane. A fixed 30 cm forward pole biases the
+	// legs into a deep crouch even when the effector already matches the floor.
+	// Only the pelvis compensation is added; foot contacts remain independent.
+	LeftKneeTarget = BoneComponent(TEXT("calf_l")) + FVector(0.0, 0.0, PelvisOffset);
+	RightKneeTarget = BoneComponent(TEXT("calf_r")) + FVector(0.0, 0.0, PelvisOffset);
 
 	// Hands remain animation-driven except for a restrained near-wall support pose.
-	const bool bAllowHandContact = !bFalling && Speed < 180.0f;
+	const bool bAllowHandContact = !bFalling && Speed < 180.0f && GetCurrentActiveMontage() == nullptr;
 	auto SampleHand = [&](FName BoneName, const FVector& HandComponent, const FVector& ElbowComponent,
 		FVector& Effector, FVector& ElbowTarget, float& Alpha, float Side)
 	{
