@@ -1,4 +1,4 @@
-// Terrain-aware locomotion for the Oni hero. Values are consumed by ABP_OniHeroTerrain.
+// Terrain-aware stationary contacts and environment IK for ABP_OniHeroCombatPreview.
 #pragma once
 
 #include "Animation/AnimInstance.h"

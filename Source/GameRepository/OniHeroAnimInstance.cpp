@@ -52,11 +52,26 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	}
 
 	const ACharacter* Character = Cast<ACharacter>(Pawn);
-	const bool bFalling = Character && Character->GetCharacterMovement()
-		? Character->GetCharacterMovement()->IsFalling()
-		: false;
+	const UCharacterMovementComponent* CharacterMovement = Character ? Character->GetCharacterMovement() : nullptr;
+	const bool bFalling = CharacterMovement && CharacterMovement->IsFalling();
+	const bool bOnFlatGround = CharacterMovement
+		&& CharacterMovement->CurrentFloor.bBlockingHit
+		&& CharacterMovement->CurrentFloor.HitResult.ImpactNormal.Z >= 0.999f;
 	Speed = Pawn->GetVelocity().Size2D();
 	MotionState = bFalling ? 2 : (Speed > 5.0f ? 1 : 0);
+
+	// Locomotion and full-body combat clips already contain their own foot planting.
+	// NativeUpdateAnimation runs before the current pose is evaluated, so sampling
+	// Mesh bone transforms here would otherwise reuse last frame's IK output as the
+	// next target. Flat floors and moving/combat poses use the authored animation
+	// directly. Reserve terrain foot IK for stationary uneven-ground contact until
+	// a pre-IK animation pose is sampled explicitly.
+	const bool bUseTerrainFootIK = !bFalling && !bOnFlatGround && Speed <= 5.0f && GetCurrentActiveMontage() == nullptr;
+	if (!bUseTerrainFootIK)
+	{
+		bPoseInitialized = false;
+		LeftSlopeCorrection = RightSlopeCorrection = FQuat::Identity;
+	}
 
 	// Diagnostic-only isolation: preserve locomotion and montage slots, but bypass
 	// every procedural terrain/wall correction for -HeroAuditNoIK.
@@ -148,7 +163,7 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		FHitResult Hit;
 		const FVector TraceStart(FootWorld.X, FootWorld.Y, MeshGroundZ + 55.0f);
 		const FVector TraceEnd(FootWorld.X, FootWorld.Y, MeshGroundZ - 45.0f);
-		Sample.bHit = !bFalling && Mesh->GetWorld()->LineTraceSingleByChannel(Hit, TraceStart, TraceEnd, ECC_Visibility, QueryParams)
+		Sample.bHit = bUseTerrainFootIK && Mesh->GetWorld()->LineTraceSingleByChannel(Hit, TraceStart, TraceEnd, ECC_Visibility, QueryParams)
 			&& Hit.ImpactNormal.Z >= 0.45f;
 		if (Sample.bHit)
 		{
@@ -189,7 +204,9 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		DesiredPelvisOffset = FMath::Min(DesiredPelvisOffset, Right.GroundOffset);
 	}
 	DesiredPelvisOffset = FMath::Clamp(DesiredPelvisOffset, -32.0f, 0.0f);
-	PelvisOffset = FMath::FInterpTo(PelvisOffset, bFalling ? 0.0f : DesiredPelvisOffset, DeltaSeconds, 14.0f);
+	PelvisOffset = bUseTerrainFootIK
+		? FMath::FInterpTo(PelvisOffset, DesiredPelvisOffset, DeltaSeconds, 14.0f)
+		: 0.0f;
 
 	FVector LeftTarget = Left.Effector;
 	FVector RightTarget = Right.Effector;
@@ -201,8 +218,8 @@ void UOniHeroAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	RightFootEffector = FMath::Lerp(RightFootEffector, RightTarget, PositionBlend);
 	LeftFootRotation = FQuat::Slerp(LeftFootRotation.Quaternion(), Left.Rotation.Quaternion(), RotationBlend).Rotator();
 	RightFootRotation = FQuat::Slerp(RightFootRotation.Quaternion(), Right.Rotation.Quaternion(), RotationBlend).Rotator();
-	LeftFootAlpha = SmoothAlpha(LeftFootAlpha, Left.bHit ? 1.0f : 0.0f, DeltaSeconds, 12.0f);
-	RightFootAlpha = SmoothAlpha(RightFootAlpha, Right.bHit ? 1.0f : 0.0f, DeltaSeconds, 12.0f);
+	LeftFootAlpha = bUseTerrainFootIK ? SmoothAlpha(LeftFootAlpha, Left.bHit ? 1.0f : 0.0f, DeltaSeconds, 12.0f) : 0.0f;
+	RightFootAlpha = bUseTerrainFootIK ? SmoothAlpha(RightFootAlpha, Right.bHit ? 1.0f : 0.0f, DeltaSeconds, 12.0f) : 0.0f;
 	DebugLeftEffectorZ = LeftFootEffector.Z;
 	DebugRightEffectorZ = RightFootEffector.Z;
 

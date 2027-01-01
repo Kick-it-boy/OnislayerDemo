@@ -30,11 +30,12 @@ for name, clip_name in CLIPS.items():
         montage = tools.create_asset(name, DEST, unreal.AnimMontage, factory)
     if not isinstance(montage, unreal.AnimMontage) or montage.get_play_length() <= 0.0:
         raise RuntimeError('Could not create a playable montage ' + name)
-    # Combat montages share a dedicated upper-body slot; ABP_OniHeroCombatPreview
-    # blends them onto spine_01 while locomotion continues on the legs.
+    # Combat clips contain full-body footwork and must use the ABP's full-body slot.
+    # Do not split them at spine_01: pelvis, legs and coat bones belong to the attack pose.
     tracks = montage.get_editor_property('slot_anim_tracks')
-    for track in tracks:
-        track.set_editor_property('slot_name', 'UpperBodySlot')
+    for index, track in enumerate(tracks):
+        tracks[index] = unreal.SlotAnimationTrack(
+            slot_name='DefaultSlot', anim_track=track.get_editor_property('anim_track'))
     montage.set_editor_property('slot_anim_tracks', tracks)
     blend_in = montage.get_editor_property('blend_in')
     blend_in.set_editor_property('blend_time', 0.14)
